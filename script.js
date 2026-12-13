@@ -30,7 +30,7 @@ if (readme) {
         headers: {'Accept': 'application/vnd.github.v3.html+json'}
     })
     .then(res => {
-        if (!res.ok) throw new Error('GitHub API $(res.status)');
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
         return res.text();
     })
     .then(html => {
@@ -38,7 +38,7 @@ if (readme) {
     })
     .catch(err => {
         readme.innerHTML = `<p class="readme-error">Error loading README: ${err.message}</p>`;
-    })
+    });
 }
 
 // Project page routing
