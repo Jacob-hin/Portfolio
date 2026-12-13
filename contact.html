@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Portfolio Website/title</title>
+        <!-- link to font awesome for website social media icons-->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <!-- link to css file for styles -->
+        <link rel="stylesheet" href="style.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, individual-scale=1.0">
+    <script>
+        function copyToClipboard(elem_id)
+        {
+            var text = document.getElementById(elem_id).innerHTML;
+            navigator.clipboard.writeText(text);
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="logo">Software Developer</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- Contact Card -->
+       <section id="contact" class="contact">
+        <div class="contact-card">
+            <div class="contact-header">
+                <i class="fa-solid fa-address-book"></i>
+                <h2>Jacob Hinckle</h2>
+            </div>
+            <div class="location">
+                <i class="fa-solid fa-map-pin"></i>
+                <p>Juneau, Alaska</p>
+            </div>
+            <div class="phone">
+                <i class="fa-solid fa-phone"></i>
+                <p id="phone">(949) 519-8999</p>
+                <button class="icon-btn" type="button"onclick="copyToClipboard('phone')">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+             <div class="email">
+                <i class="fa-solid fa-at"></i>
+                <p id="email">Jhinckle36@gmail.com</p>
+                <button class="icon-btn" type="button"onclick="copyToClipboard('email')">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
