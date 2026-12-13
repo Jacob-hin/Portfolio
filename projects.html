@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Portfolio Website/title</title>
+    <title>Portfolio Website</title>
         <!-- link to font awesome for website social media icons-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <!-- link to css file for styles -->
         <link rel="stylesheet" href="style.css">
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, individual-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
     <!-- Navigation -->
@@ -19,6 +19,21 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
+    <!-- Code review video Card -->
+    <section class="project">
+        <div class="project-card">
+            <div class="project-header">
+                <i class="fa-solid fa-video"></i>
+                <h2>Code Review</h2>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.9;">
+                A walkthrough of the code across my portfolio projects.
+            </p>
+            <video controls width="100%" style="margin-top: 1.5rem; border-radius: 8px;">
+                <source src="projects/media/code-review.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
     <!-- Projects Card -->
         <section id="project" class="project">
         <div class="project-card">
