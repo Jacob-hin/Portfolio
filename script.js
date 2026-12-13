@@ -98,7 +98,7 @@ if (projectModal && projectModalContent) {
         projectModalContent.innerHTML = '';
 
         try {
-            const res = await fetch(`projects/${name}.md`);
+            const res = await fetch(`Projects/${name}.md`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const md = await res.text();
             projectModalContent.innerHTML = marked.parse(md);
