@@ -62,19 +62,59 @@ if (projectListEl) {
       }
 
       projectListEl.innerHTML = folders.map(folder => `
-        <a class="project-item" href="${folder.html_url}" target="_blank" rel="noopener">
-          <div class="project-item-name">
-            <i class="fa-solid fa-folder"></i>
-            ${folder.name}
-          </div>
-          <span class="project-item-cta">
-            View code <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </span>
-        </a>
+        <div class="project-item">
+            <div class="project-item-name">
+                <i class="fa-solid fa-folder"></i>
+                ${folder.name}
+            </div>
+            <div class="project-item-actions">
+                <button class="project-item-readmore" data-name="${folder.name}">
+                    Read more
+                </button>
+                <a class="project-item-cta" href="${folder.html_url}" target="_blank" rel="noopener">
+                    View code <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
       `).join('');
     })
     .catch(err => {
       projectListEl.innerHTML = '<p class="project-error">Could not load projects.</p>';
       console.error(err);
+    });
+}
+
+// Project modal functionality
+const projectModal = document.getElementById('project-modal');
+const projectModalContent = document.getElementById('project-modal-content');
+
+if (projectModal && projectModalContent) {
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.project-item-readmore');
+        if (!btn) return;
+
+        const name = btn.dataset.name;
+        projectModal.hidden = false;
+        projectModalContent.innerHTML = '';
+
+        try {
+            const res = await fetch(`projects/${name}.md`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const md = await res.text();
+            projectModalContent.innerHTML = marked.parse(md);
+        } catch (err) {
+            projectModalContent.innerHTML = '<p class="readme-error">Could not load project details.</p>';
+            console.error(err);
+        }
+    });
+
+    projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal || e.target.closest('.project-modal-close')) {
+            projectModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') projectModal.hidden = true;
     });
 }

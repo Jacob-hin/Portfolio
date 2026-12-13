@@ -387,7 +387,72 @@ body {
     color: rgba(255, 255, 255, 0.6);
     font-style: italic;
     padding: 1rem 0;
-    }
+}
+
+.project-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.project-item-readmore {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--accent);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.project-item-readmore:hover {
+    border-color: var(--accent);
+    background: rgba(249, 174, 241, 0.1);
+}
+
+/* Project detail modal */
+.project-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 4rem 1rem;
+    overflow-y: auto;
+}
+
+.project-modal[hidden] { display: none; }
+
+.project-modal-inner {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    background: var(--darker-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    color: var(--text);
+}
+
+.project-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.project-modal-close:hover { color: var(--accent); }
 
 button.icon-btn {
     background: none;
