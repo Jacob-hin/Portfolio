@@ -45,7 +45,7 @@ if (readme) {
 const projectListEl = document.getElementById('project-list');
 
 if (projectListEl) {
-  const url = `https://api.github.com/repos/${user}/${repo}/contents/`;
+  const url = `https://api.github.com/repos/${user}/${repo}/contents/projects`;
 
   fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
     .then(res => {
