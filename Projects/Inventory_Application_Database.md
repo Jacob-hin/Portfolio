@@ -2,7 +2,7 @@
 
 The enhanced artifact is a Flutter inventory management application (previously Kotlin before the artifact one enhancement) developed as part of CS-360, which allows users to track products based on product name and product quantity. As such, the primary goal of this project enhancement was to create a persistent SQLite data layer, as opposed to a memory-based store used in previous versions, along with Supabase-backed authentication to provide users with the ability to log in, sign up, and log out, as opposed to the pre-existing UI only login screen of the original project.
 
-## Why This Artifact
+## Artifact Selection
 
 I chose to use this artifact due to the fact that in prior versions of the app, the user's data was lost each time the app terminated. As such I hope to demonstrate the skills of a database developer: defining schema, construction of parameterized queries, creation of a sortable query interface, and the secure deletion of records via the utilization of bound arguments. This, along with providing the user with a working login screen, demonstrates an understanding of mobile architecture design, persistence design, and integration with a backend system.
 
