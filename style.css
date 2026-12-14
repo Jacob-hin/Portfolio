@@ -374,6 +374,7 @@ body {
 
 .project-item-cta {
     font-size: 0.85rem;
+    color:#ffffff;
     opacity: 0.7;
     display: flex;
     align-items: center;
