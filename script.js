@@ -77,7 +77,7 @@ if (projectListEl) {
                     Read project narrative
                 </button>
                 <a class="project-item-cta" href="${folder.html_url}" target="_blank" rel="noopener">
-                    View code <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    View code <i class="fa-solid fa-arrow-up-right-from-square" color="white"></i>
                 </a>
             </div>
         </div>
