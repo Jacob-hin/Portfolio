@@ -18,6 +18,11 @@ window.addEventListener('scroll', () => {
         navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
 });
 
+// Format folder names for display
+function formatFolderName(name) {
+    return name.replace(/_/g, ' ');
+}
+
 // Fetch README content from GitHub API
 const user = 'jacob-hin';
 const repo = 'portfolio';
@@ -65,11 +70,11 @@ if (projectListEl) {
         <div class="project-item">
             <div class="project-item-name">
                 <i class="fa-solid fa-folder"></i>
-                ${folder.name}
+                ${formatFolderName(folder.name)}
             </div>
             <div class="project-item-actions">
                 <button class="project-item-readmore" data-name="${folder.name}">
-                    Read more
+                    Read project narrative
                 </button>
                 <a class="project-item-cta" href="${folder.html_url}" target="_blank" rel="noopener">
                     View code <i class="fa-solid fa-arrow-up-right-from-square"></i>
